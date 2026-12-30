@@ -58,7 +58,7 @@ export function Home() {
           </span>
         </div>
         <p className="topo-sub">
-          A trilha é o exercício; a semana é preparação. Registre a carga de cada
+          Força e fôlego pra subir e descer com mochila. Registre a carga de cada
           série e acompanhe a progressão.
         </p>
       </header>

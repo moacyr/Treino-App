@@ -29,42 +29,18 @@ function ex(
   }
 }
 
-/** A ficha é fixa e vive no código. Ordem: Segunda → Domingo. */
+/**
+ * A ficha é fixa e vive no código. Ordem: Segunda → Domingo.
+ * O id do exercício é a chave do histórico de cargas: ele não muda quando o
+ * exercício troca de dia (por isso `escada-ter` está na quarta), e um exercício
+ * com carga não comparável ganha id novo (halteres → máquina no inclinado).
+ */
 export const FICHA: Dia[] = [
   {
     id: 'seg',
     diaSemana: 'Segunda',
-    titulo: 'Peito + Ombro',
-    subtitulo: 'Perna descansa no dia seguinte à trilha, o tronco trabalha pesado. Ombro forte carrega mochila sem dor.',
-    tipo: 'treino',
-    exercicios: [
-      ex('supino-reto', 'Supino Reto', 'bilateral', 4, '6–8', 120, 'Barra ou halteres, carga alta com técnica limpa. Escápula presa no banco. Fechou as 4 séries no topo da faixa? Sobe 2,5 kg na semana seguinte.'),
-      ex('supino-inclinado', 'Supino Inclinado com halteres', 'bilateral', 3, '8–12', 90, 'Banco a 30–45°. Não deixe os halteres baterem no topo.'),
-      ex('pec-fly', 'Pec Fly (crucifixo na máquina)', 'bilateral', 3, '8–12', 90, 'Isolamento no fim do peito, depois dos supinos. Cotovelo levemente dobrado e fixo, junte até quase encostar e segure 1s.'),
-      ex('desenvolvimento', 'Desenvolvimento Militar', 'bilateral', 4, '6–8', 120, 'Halteres ou barra, carga alta. Core firme, sem arquear a lombar pra empurrar. Ombro forte é o que segura a alça da mochila hora após hora. Fechou as 4 séries em 8? Sobe pro próximo par de halteres na semana seguinte.'),
-      ex('elevacao-lateral', 'Elevação Lateral', 'bilateral', 3, '20', 45, 'Peso leve, movimento limpo. Pare na linha do ombro. Fecha o dia: rosca e tríceps ficaram para terça.'),
-    ],
-  },
-  {
-    id: 'ter',
-    diaSemana: 'Terça',
-    titulo: 'Escada + Braço',
-    subtitulo: 'Escada é o gesto mais parecido com a subida da trilha. Depois dela, braço com carga: bíceps, tríceps e antebraço fortes seguram mochila, bastão e as mãos nas pedras.',
-    tipo: 'cardio',
-    exercicios: [
-      ex('escada-ter', 'Escada Ergométrica (ou elíptico)', 'condicionamento', 1, '30 min', 0, 'Ritmo firme e contínuo, do tipo que dá pra sustentar os 30 min inteiros. Tronco ereto e olhar à frente: não pendure o peso nos braços — quem sobe é a perna. Amanhã é perna pesada, então puxe o ritmo mas saia da escada com gás sobrando. Anote o nível da máquina pra acompanhar a progressão; elíptico se a escada estiver ocupada.', { unidadeCarga: 'nível', busca: 'escada ergométrica postura e técnica' }),
-      ex('rosca-direta', 'Rosca Direta', 'bilateral', 4, '8–10', 75, 'Barra ou halteres, carga de verdade. Cotovelo colado no tronco, sem impulso de quadril, descida em 2s. Fechou as 4 séries em 10? Sobe 1–2 kg na semana seguinte.'),
-      ex('triceps-testa', 'Tríceps Testa', 'bilateral', 4, '8–10', 75, 'Barra W ou halteres, deitado no banco. Cotovelos apontados pro teto e parados — só o antebraço desce até perto da testa. Fechou as 4 séries em 10? Sobe a carga na semana seguinte.'),
-      ex('rosca-martelo', 'Rosca Martelo', 'bilateral', 3, '10–12', 60, 'Pegada neutra (palmas viradas uma pra outra). Trabalha braquial e antebraço: é a pegada do bastão de caminhada e da alça da mochila.'),
-      ex('triceps-corda', 'Tríceps Corda', 'bilateral', 3, '12–15', 60, 'Fecha o tríceps depois do testa. Cotovelo colado no tronco, sem ajuda do ombro. Abra a corda no final do movimento e segure 1s.'),
-      ex('face-pull', 'Face Pull', 'core', 3, '20', 45, 'Puxe até a altura do rosto, cotovelo alto. Abre o ombro que a mochila fecha.'),
-    ],
-  },
-  {
-    id: 'qua',
-    diaSemana: 'Quarta',
     titulo: 'Pernas — Força de Subida',
-    subtitulo: '72h depois da trilha, perna inteira. Carga alta e poucas reps: é força que empurra ladeira acima.',
+    subtitulo: 'Perna descansada do fim de semana, carga alta e poucas reps: é força que empurra ladeira acima.',
     tipo: 'treino',
     exercicios: [
       ex('step-up-alto', 'Step-up alto com halteres', 'unilateral', 4, '6–8/perna', 120, 'Banco na altura do joelho ou acima — é o degrau da subida íngreme. Suba empurrando o calcanhar de cima, sem impulso da perna de trás, e desça em 2s. Fechou as 4 séries em 8/perna? Sobe 2 kg em cada halter na semana seguinte.'),
@@ -75,18 +51,47 @@ export const FICHA: Dia[] = [
     ],
   },
   {
-    id: 'qui',
-    diaSemana: 'Quinta',
-    titulo: 'Escada + Perna Leve e Braço',
-    subtitulo: 'Dia seguinte à perna pesada: escada leve pra bombear sangue, isquiotibial, técnica de descida e a segunda dose de braço da semana.',
+    id: 'ter',
+    diaSemana: 'Terça',
+    titulo: 'Peito + Ombro',
+    subtitulo: 'A perna descansa, o tronco trabalha pesado. Ombro forte carrega mochila sem dor.',
+    tipo: 'treino',
+    exercicios: [
+      ex('supino-reto', 'Supino Reto', 'bilateral', 4, '6–8', 120, 'Barra, halteres ou supino na máquina: escolha um e mantenha, pra acompanhar a carga. Carga alta com técnica limpa. Escápula presa no banco. Fechou as 4 séries no topo da faixa? Sobe 2,5 kg na semana seguinte.'),
+      ex('supino-inclinado-maquina', 'Supino Inclinado na máquina', 'bilateral', 3, '8–12', 90, 'Regule o assento pros pegadores ficarem na altura da parte alta do peito, ombros baixos e pra trás. Comece leve: a carga não equivale à dos halteres. Máquina ocupada? Smith com o banco a uns 30° ou halteres.'),
+      ex('pec-fly', 'Pec Fly (crucifixo na máquina)', 'bilateral', 3, '8–12', 90, 'Isolamento no fim do peito, depois dos supinos. Cotovelo levemente dobrado e fixo, junte até quase encostar e segure 1s.'),
+      ex('desenvolvimento', 'Desenvolvimento Militar', 'bilateral', 3, '6–8', 120, 'Halteres ou barra, carga alta. Core firme, sem arquear a lombar pra empurrar. Ombro forte é o que segura a alça da mochila hora após hora. Fechou as 3 séries em 8? Sobe pro próximo par de halteres na semana seguinte.'),
+      ex('elevacao-lateral', 'Elevação Lateral', 'bilateral', 3, '20', 45, 'Peso leve, movimento limpo. Pare na linha do ombro. Fecha o dia: rosca e tríceps ficam para quarta.'),
+    ],
+  },
+  {
+    id: 'qua',
+    diaSemana: 'Quarta',
+    titulo: 'Escada + Braço',
+    subtitulo: 'Escada é o gesto mais parecido com a subida da trilha. Depois dela, a dose de braço da semana: bíceps, tríceps e antebraço fortes seguram mochila, bastão e as mãos nas pedras.',
     tipo: 'cardio',
     exercicios: [
-      ex('escada-qui', 'Escada Ergométrica (ou elíptico)', 'condicionamento', 1, '30 min', 0, 'Ritmo leve e constante — hoje é bombear sangue na perna de ontem, não criar fadiga nova. Nada de blocos duros: domingo é a prova. Se a perna ainda estiver pesada de quarta, troque pelo elíptico, que cobra menos do joelho. Anote o nível pra comparar com a terça.', { unidadeCarga: 'nível', busca: 'escada ergométrica postura e técnica' }),
-      ex('mesa-flexora', 'Mesa Flexora', 'bilateral', 3, '12', 60, 'Quadril colado no apoio. Isquiotibial forte é o que segura o joelho na descida.'),
-      ex('step-down', 'Step-down (descida controlada)', 'unilateral', 3, '8/perna', 60, 'Peso do corpo ou halter leve: desça em 3s até encostar de leve o calcanhar. A escada treinou a subida; este treina a descida — onde a trilha longa cobra o joelho.'),
-      ex('aducao-rotary-hip', 'Adução de quadril em pé (Rotary Hip)', 'unilateral', 2, '15/perna', 45, 'Adutores estabilizam a pelve em pedra e raiz, e o resto da ficha não treina. Apoio logo acima do joelho, braço girado pra posição de adução: traga a perna pra frente do corpo, segure 1s e volte devagar. Carga moderada — a perna ainda está cansada de quarta.', { busca: 'rotary hip adução execução correta' }),
-      ex('rosca-scott', 'Rosca Scott (máquina ou banco)', 'bilateral', 3, '10–12', 60, 'Braço apoiado no banco, sem tirar o cotovelo do apoio. Desça até quase estender, sem travar, e suba sem tranco. Isola o bíceps sem roubo de tronco.'),
-      ex('triceps-frances', 'Tríceps Francês (halter acima da cabeça)', 'bilateral', 3, '10–12', 60, 'Sentado, um halter com as duas mãos atrás da cabeça. Cotovelos apontados pra frente e fechados, sem abrir pros lados. Pega a cabeça longa do tríceps, que o testa e a corda trabalham menos.'),
+      ex('escada-ter', 'Escada Ergométrica (ou elíptico)', 'condicionamento', 1, '30 min', 0, 'Ritmo firme e contínuo, do tipo que dá pra sustentar os 30 min inteiros. Tronco ereto e olhar à frente: não pendure o peso nos braços — quem sobe é a perna. Amanhã tem o segundo treino de perna, então puxe o ritmo mas saia da escada com gás sobrando. Anote o nível da máquina pra acompanhar a progressão; elíptico se a escada estiver ocupada.', { unidadeCarga: 'nível', busca: 'escada ergométrica postura e técnica' }),
+      ex('rosca-direta', 'Rosca Direta', 'bilateral', 4, '8–10', 75, 'Barra ou halteres, carga de verdade. Cotovelo colado no tronco, sem impulso de quadril, descida em 2s. Fechou as 4 séries em 10? Sobe 1–2 kg na semana seguinte.'),
+      ex('triceps-testa', 'Tríceps Testa', 'bilateral', 4, '8–10', 75, 'Barra W ou halteres, deitado no banco. Cotovelos apontados pro teto e parados — só o antebraço desce até perto da testa. Fechou as 4 séries em 10? Sobe a carga na semana seguinte.'),
+      ex('rosca-martelo', 'Rosca Martelo', 'bilateral', 3, '10–12', 60, 'Pegada neutra (palmas viradas uma pra outra). Trabalha braquial e antebraço: é a pegada do bastão de caminhada e da alça da mochila.'),
+      ex('triceps-corda', 'Tríceps Corda', 'bilateral', 3, '12–15', 60, 'Fecha o tríceps depois do testa. Cotovelo colado no tronco, sem ajuda do ombro. Abra a corda no final do movimento e segure 1s.'),
+      ex('face-pull', 'Face Pull', 'core', 3, '20', 45, 'Puxe até a altura do rosto, cotovelo alto. Abre o ombro que a mochila fecha.'),
+    ],
+  },
+  {
+    id: 'qui',
+    diaSemana: 'Quinta',
+    titulo: 'Pernas 2 + Core',
+    subtitulo: '72h depois da perna pesada: uma perna por vez, controle da descida e tronco firme. A escada fecha o treino.',
+    tipo: 'treino',
+    exercicios: [
+      ex('agachamento-bulgaro', 'Agachamento Búlgaro', 'unilateral', 3, '8–10/perna', 90, 'Pé de trás apoiado no banco, halteres nas mãos. Desça em 3s com a perna da frente e suba pelo calcanhar: é força e controle da descida. Nas duas primeiras semanas faça só 2 séries.'),
+      ex('mesa-flexora', 'Mesa Flexora', 'bilateral', 4, '12', 60, 'Quadril colado no apoio. Isquiotibial forte é o que segura o joelho na descida.'),
+      ex('step-down', 'Step-down (descida controlada)', 'unilateral', 3, '8/perna', 60, 'Halter leve (só o peso do corpo se a perna ainda estiver dolorida): desça em 3s até encostar de leve o calcanhar. A escada treinou a subida; este treina a descida — onde a trilha longa cobra o joelho.'),
+      ex('aducao-rotary-hip', 'Adução de quadril em pé (Rotary Hip)', 'unilateral', 2, '15/perna', 45, 'Adutores estabilizam a pelve em pedra e raiz, e o resto da ficha não treina. Apoio logo acima do joelho, braço girado pra posição de adução: traga a perna pra frente do corpo, segure 1s e volte devagar. Carga moderada.', { busca: 'rotary hip adução execução correta' }),
+      ex('pallof-press', 'Pallof Press', 'core', 3, '12/lado', 45, 'De lado pra polia, mãos no peito. Estenda os braços e segure 1s sem deixar o tronco girar. É o que segura a mochila quando o terreno te joga pro lado.'),
+      ex('escada-qui', 'Escada Ergométrica (ou elíptico)', 'condicionamento', 1, '20–30 min', 0, 'Fecha o treino em ritmo leve e constante, que ainda permita conversar. Se a perna estiver pesada, troque pelo elíptico, que cobra menos do joelho. Anote o nível pra comparar com a quarta.', { unidadeCarga: 'nível', busca: 'escada ergométrica postura e técnica' }),
     ],
   },
   {
@@ -100,7 +105,7 @@ export const FICHA: Dia[] = [
       ex('remada-baixa', 'Remada Baixa (polia)', 'bilateral', 4, '6–8', 120, 'Carga alta. Junte as escápulas no fim. Tronco firme, sem balançar pra puxar mais peso. Fechou as 4 séries em 8? Sobe uma placa na semana seguinte.'),
       ex('remada-curvada', 'Remada Curvada com barra', 'bilateral', 3, '8–12', 90, 'Tronco a ~45°, coluna neutra. Puxe até o umbigo.'),
       ex('abducao-rotary-hip', 'Abdução de quadril em pé (Rotary Hip)', 'unilateral', 3, '15–20/perna', 45, 'Glúteo médio: é ele que segura o joelho na descida. Apoio logo acima do joelho, braço girado pra posição de abdução, mãos nas alças. Em pé numa perna só, como na trilha: a perna que abre treina o movimento e a que fica no chão treina a estabilidade. Tronco parado, segure 1s fora e volte devagar.', { busca: 'rotary hip abdução execução correta' }),
-      ex('panturrilha-uni', 'Panturrilha unilateral no step', 'unilateral', 3, '20/perna', 45, 'Uma perna por vez, amplitude total. Carga leve: faltam dois dias pra trilha.'),
+      ex('panturrilha-uni', 'Panturrilha unilateral no step', 'unilateral', 3, '20/perna', 45, 'Uma perna por vez, amplitude total. Carga leve.'),
       ex('apoio-unipodal', 'Apoio unipodal (equilíbrio)', 'core', 3, '40s/lado', 30, 'Fique numa perna só. Progrida fechando os olhos. Tornozelo de terreno irregular.'),
     ],
   },
@@ -108,19 +113,19 @@ export const FICHA: Dia[] = [
     id: 'sab',
     diaSemana: 'Sábado',
     titulo: 'Descanso',
-    subtitulo: 'Recuperação total. Prepare corpo e equipamento para a trilha.',
+    subtitulo: 'Recuperação total.',
     tipo: 'descanso',
     exercicios: [],
-    nota: 'Descanso completo. Hidrate bem, revise a mochila e o equipamento e durma cedo. Amanhã é dia de trilha.',
+    nota: 'Descanso completo. Hidrate bem e durma cedo.',
   },
   {
     id: 'dom',
     diaSemana: 'Domingo',
-    titulo: 'Trekking de Carga Alta',
-    subtitulo: 'O objetivo de tudo. A trilha é o exercício.',
-    tipo: 'trilha',
+    titulo: 'Descanso',
+    subtitulo: 'Sem trilha por enquanto: chegue inteiro na perna pesada de segunda.',
+    tipo: 'descanso',
     exercicios: [],
-    nota: 'Mochila carregada, desnível, distância longa. Progrida uma variável por vez e comece pelo desnível: metros de subida valem mais que quilômetros planos. O peso da mochila é o último a subir — cerca de 1 kg a cada 2–3 semanas. A trilha é o exercício; a semana é preparação.',
+    nota: 'Descanso completo. Se a trilha de domingo voltar, a semana precisa mudar de novo: a quinta tem que ficar leve.',
   },
 ]
 
