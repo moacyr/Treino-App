@@ -8,10 +8,10 @@ dispositivos — **o app continua funcionando 100% offline nos dois casos**.
 ## O que faz
 
 - **Ver a ficha** — os 7 dias da semana (Seg–Dom) com exercícios, séries, reps,
-  descanso e dicas de execução. Terça e quinta são dias de condicionamento:
-  abrem com 30 min de escada ergométrica (ou elíptico) e seguem com os
-  acessórios que não cabiam em segunda, quarta e sexta — por isso um dia de
-  cardio também tem lista de exercícios e barra de progresso.
+  descanso e dicas de execução. A perna tem dois dias (segunda pesada, quinta
+  unilateral + core). Quarta é dia de condicionamento: abre com 30 min de escada
+  ergométrica (ou elíptico) e segue com braço — por isso um dia de cardio também
+  tem lista de exercícios e barra de progresso. A quinta fecha com escada leve.
 - **Registrar carga por série** — um campo de kg por série, com salvamento
   automático. Aceita decimais (vírgula ou ponto).
 - **Marcar exercício como concluído** — checkbox por exercício e progresso do
@@ -92,9 +92,9 @@ nada (as semanas anteriores continuam no histórico).
 A ficha em si é fixa e definida no código (`src/data/ficha.ts`); a UI não edita
 a estrutura da ficha, apenas registra cargas e conclusões.
 
-> Nota: o plano define SEG–SEX e DOM. O Sábado foi incluído como dia de descanso
-> para completar a semana (Seg–Dom = 7 cards), coerente com a lógica de chegar
-> ao domingo recuperado.
+> Nota: o treino vai de segunda a sexta. Sábado e domingo aparecem como dias de
+> descanso para completar a semana (Seg–Dom = 7 cards). Se a trilha de domingo
+> voltar, a quinta precisa ficar leve de novo.
 
 ## Backup e sync na nuvem (Supabase)
 
